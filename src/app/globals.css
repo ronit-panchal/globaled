@@ -1,0 +1,68 @@
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@300;400&family=Poppins:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --brand-blue: #1e73be;
+  --sky-blue: #61c0e6;
+  --brand-green: #2fbf71;
+  --brand-gray: #a7a9ac;
+  --brand-gold: #ffc857;
+  --surface-alt: #edf7fd;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Poppins", Arial, Helvetica, sans-serif;
+}
+
+.font-caption {
+  font-family: "Lato", Arial, Helvetica, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  border-color: rgb(226 232 240 / 1);
+}
+
+::selection {
+  background: rgba(97, 192, 230, 0.28);
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--rotate-angle, 0deg));
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(var(--rotate-angle, 0deg));
+    opacity: 0.98;
+  }
+}
+
+.hero-float {
+  --rotate-angle: 0deg;
+  animation: hero-float 11s ease-in-out infinite;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
